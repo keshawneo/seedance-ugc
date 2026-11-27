@@ -1,0 +1,39 @@
+{
+ "out": "~/ugc-renders/example",
+ "jobs": [
+  {
+   "id": "face_a",
+   "kind": "image",
+   "model": "seedream 5.5",
+   "size": "(1.5K) 1152x2048 (9:16)",
+   "seed": 101,
+   "prompt": "Candid phone photo of an invented woman, about 30, shoulder-length dark hair, a warm open smile, an oatmeal sweatshirt. Plain light-grey wall, soft even daylight from a window on her left, no direct sun. Head and shoulders, eye level, everything in focus the way a phone renders it. Real skin with subtle natural texture, healthy and rested, not airbrushed. She does not resemble any public figure. No text, no logos, no green clothing."
+  },
+  {
+   "id": "face_a_34",
+   "kind": "image",
+   "model": "seedream 5.5",
+   "size": "(1.5K) 1152x2048 (9:16)",
+   "seed": 102,
+   "refs": [
+    "face_a.png"
+   ],
+   "prompt": "Image 1 is the woman. Same woman as Image 1, identical face, hair and clothes. Three-quarter view of her head and shoulders, the same warm smile. Her skin matches Image 1 exactly. Same plain wall and soft daylight. No text."
+  },
+  {
+   "id": "take_v1",
+   "kind": "ref",
+   "model": "Seedance 2.5 Draft",
+   "resolution": "480p",
+   "duration": 13,
+   "seed": 201,
+   "refs": [
+    "face_a.png",
+    "face_a_34.png",
+    "kitchen.png",
+    "phone_green.png"
+   ],
+   "prompt": "13 seconds, 9:16 vertical, fast-paced realistic smartphone UGC filmed on an iPhone, three shots with a hard jump cut between every shot.\n\nReferences: Image 1 is the woman's face. Image 2 is her three-quarter view. Image 3 is the kitchen. Image 4 is the phone. Keep her face, skin, hair and clothes exactly as in Images 1 and 2 in every shot. Her skin matches Image 1 exactly: real skin with subtle natural texture, fine visible pores, healthy and rested, not airbrushed, nothing added. Character sheet backgrounds are never a location; every shot is in the kitchen from Image 3.\n\nWhenever the phone from Image 4 is visible, its screen is a single flat matte chroma green rectangle for the whole shot, with no icons, text, reflections or glare. No green appears anywhere else.\n\nVOICE: one woman, about 30, American English, relaxed, offhand, not an announcer. Every line is its own short burst followed by a real silence with a small breath. She says only the exact words in quotes, then stops.\nSOUND: recorded by the phone's built-in microphone in a small kitchen, faint room tone between lines.\n\nSHOT 1 [0.0s to 4.0s] Selfie at arm's length, natural handheld shake. She looks into the lens and says, quick and amused: \"Okay, you need to see this.\"\nSHOT 2 [4.0s to 8.0s] Hard cut. Over her shoulder, she holds the phone at chest height, the flat green screen facing us. Her voice continues off-screen: \"It actually does the thing.\"\nSHOT 3 [8.0s to 13.0s] Hard cut. Close selfie. She grins and says: \"Link's below.\" Then she stops, mouth closed, holds eye contact until the end.\n\nAdditional notes: Light comes only from the window and a ceiling fixture, no direct sun, no film lighting. Neutral, slightly flat colours like unedited phone video. Normal human eyes. No subtitles. No BGM. No sound effects."
+  }
+ ]
+}
