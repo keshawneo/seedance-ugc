@@ -2,7 +2,8 @@
 """Queue partner-node jobs on the local Comfy Desktop server and download results.
 
 The comfy.org key comes from COMFY_API_KEY or the macOS Keychain (see key()) at
-run time and sent only in the request body to 127.0.0.1. It is never printed or
+run time and sent only in the request body to the local ComfyUI (127.0.0.1;
+another host is refused unless COMFY_ALLOW_REMOTE=1). It is never printed or
 written to disk. Standard library only.
 
 Usage: python3 -I comfy_run.py <jobs.json> [--only id,id]
@@ -12,6 +13,10 @@ kinds: image (Seedream), nb (Nano Banana), t2v, flf, ref, h3ref (MiniMax H3), h3
 import json, os, subprocess, sys, time, urllib.parse, urllib.request, uuid
 
 BASE = os.environ.get("COMFY_URL", "http://127.0.0.1:8188")
+_host = urllib.parse.urlparse(BASE).hostname or ""
+if _host not in ("127.0.0.1", "localhost", "::1") and os.environ.get("COMFY_ALLOW_REMOTE") != "1":
+    sys.exit(f"COMFY_URL points at {_host!r}, not this computer. The comfy.org key is only sent to a local "
+             "ComfyUI; set COMFY_ALLOW_REMOTE=1 if you really mean to send it there.")
 NB_SYSTEM = ("You are an image-generation engine. Always produce exactly one image that follows the "
              "prompt literally, as an ordinary unedited phone photo.")
 

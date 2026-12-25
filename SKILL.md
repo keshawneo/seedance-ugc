@@ -5,6 +5,8 @@ description: Make realistic, fast-cut, AI-generated UGC-style vertical videos wi
 
 # Seedance UGC engine
 
+> Runs on macOS: captions use CoreText (Swift) and the comfy.org key is kept in the Keychain. See Requirements below.
+
 A workflow and toolset for short vertical videos (9:16, about 12 to 15 s) that look like ordinary people filmed them on a phone: one invented person, a real-looking room, handheld shake, hard cuts on almost every line, and a phone whose screen is flat chroma green so the real app can be composited in afterwards.
 
 Generation runs on ComfyUI's official partner nodes (Comfy Desktop or a local ComfyUI signed in to comfy.org credits). Editing, captions and checks run locally with FFmpeg and whisper.cpp. Read `references/workflow.md` for the full order of work and `references/prompting.md` before writing any prompt.

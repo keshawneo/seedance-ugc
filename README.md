@@ -7,7 +7,7 @@ A Claude Code skill for making realistic, fast-cut, AI-generated UGC-style verti
 Clone into your skills folder:
 
 ```bash
-git clone https://github.com/royatneo/seedance-ugc ~/.claude/skills/seedance-ugc
+git clone https://github.com/keshawneo/seedance-ugc ~/.claude/skills/seedance-ugc
 ```
 
 Then ask Claude Code for a UGC video; the skill loads from `SKILL.md`.
